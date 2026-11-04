@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
     headerMenuToggle?.addEventListener("click", () => {
         const activo = headerMenuToggle.classList.toggle("active");
         const abierto = primaryNavigation.classList.toggle("is-open");
-        headerMenuToggle.classList.toggle("active", abierto); 
+        headerMenuToggle.classList.toggle("active", abierto);
         headerMenuToggle.setAttribute("aria-expanded", String(abierto));
         headerMenuToggle.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
         cerrarMenuFooter();
@@ -123,11 +123,26 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // 03 - Modal de mapas
+    // 03 - Modal de mapas vinculado con el carrusel y teclado
     const modalMapa = document.getElementById("modal-mapa");
     const imagenMapaAmpliada = document.getElementById("imagen-mapa-ampliada");
     const botonCerrarMapa = document.querySelector(".cerrar-mapa");
     const botonesVerMapa = document.querySelectorAll("#mapas .btn-ver-mapa");
+
+    // Guardamos los mapas en una lista para la navegación
+    const todosLosMapas = Array.from(document.querySelectorAll("#mapas .tarjeta-mapa img"));
+    let indiceActual = 0;
+
+    function cambiarMapa(nuevoIndice) {
+        if (nuevoIndice >= todosLosMapas.length) nuevoIndice = 0; // Vuelve al primero
+        if (nuevoIndice < 0) nuevoIndice = todosLosMapas.length - 1; // Va al último
+
+        indiceActual = nuevoIndice;
+        if (imagenMapaAmpliada) {
+            imagenMapaAmpliada.src = todosLosMapas[indiceActual].src;
+            imagenMapaAmpliada.alt = todosLosMapas[indiceActual].alt || "Mapa ampliado";
+        }
+    }
 
     function abrirMapa(e) {
         e.preventDefault();
@@ -135,8 +150,10 @@ document.addEventListener("DOMContentLoaded", () => {
         const imagenOriginal = tarjeta?.querySelector("img");
         if (!modalMapa || !imagenMapaAmpliada || !imagenOriginal) return;
 
-        imagenMapaAmpliada.src = imagenOriginal.src;
-        imagenMapaAmpliada.alt = imagenOriginal.alt || "Mapa ampliado";
+        // Detectar cuál mapa se abrió desde el carrusel
+        indiceActual = todosLosMapas.indexOf(imagenOriginal);
+        cambiarMapa(indiceActual);
+
         modalMapa.classList.add("activo");
         modalMapa.setAttribute("aria-hidden", "false");
         document.body.style.overflow = "hidden";
@@ -153,14 +170,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     botonesVerMapa.forEach(boton => boton.addEventListener("click", abrirMapa));
     botonCerrarMapa?.addEventListener("click", cerrarMapa);
+    modalMapa?.addEventListener("click", e => { if (e.target === modalMapa) cerrarMapa(); });
 
-    modalMapa?.addEventListener("click", e => {
-        if (e.target === modalMapa) cerrarMapa();
-    });
-
+    // NAVEGACIÓN CON LAS FLECHAS DEL TECLADO ◄ y ►
     document.addEventListener("keydown", e => {
-        if (e.key === "Escape") {
-            if (modalMapa?.classList.contains("activo")) cerrarMapa();
+        if (modalMapa?.classList.contains("activo")) {
+            if (e.key === "ArrowRight") cambiarMapa(indiceActual + 1);
+            if (e.key === "ArrowLeft") cambiarMapa(indiceActual - 1);
+            if (e.key === "Escape") cerrarMapa();
+        } else if (e.key === "Escape") {
             cerrarMenuPrincipal();
             cerrarMenuFooter();
         }

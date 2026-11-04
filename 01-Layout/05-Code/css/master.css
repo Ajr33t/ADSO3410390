@@ -1,9 +1,9 @@
 /* 00 FUENTES Y VARIABLES */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://googleapis.com');
 
-@import url('https://fonts.googleapis.com/css2?family=Economica:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://googleapis.com');
 
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://googleapis.com');
 
 :root {
     --color-arena: #e8d8c3;
@@ -258,6 +258,18 @@ body {
             justify-content: center;
         }
 
+        /* Forzar que las flechas de mapas se vean igual a las de personajes */
+        .carousel-mapas .carousel-arrow {
+            border-color: var(--color-arena) !important;
+            background: rgba(0, 0, 0, 0.75) !important;
+            color: var(--color-arena) !important;
+        }
+
+        .carousel-mapas .carousel-arrow:hover {
+            background: var(--color-desierto) !important;
+            color: #fff !important;
+        }
+
         section#mapas .contenedor-mapas {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -273,13 +285,15 @@ body {
             background-color: #000;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
             aspect-ratio: 16 / 9;
+            width: 100%;
+            /* Asegura el ancho */
         }
 
         section#mapas .tarjeta-mapa img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            display: block !important;
             opacity: 0.85;
             transition: transform 0.4s ease, opacity 0.4s ease;
         }
@@ -299,13 +313,14 @@ body {
             color: #ffffff;
             padding: 12px 40px;
             font-size: 1.15rem;
-            font-family: inherit;
             text-decoration: none;
             border-radius: 6px;
             border: 1px solid rgba(255, 255, 255, 0.25);
             white-space: nowrap;
             cursor: pointer;
             transition: background-color 0.2s ease, border-color 0.2s ease;
+            z-index: 2;
+            /* Para que quede por encima de la imagen */
         }
 
         section#mapas .btn-ver-mapa:hover {
@@ -655,6 +670,7 @@ body {
                 font-size: 1.45rem !important;
                 margin-bottom: 15px !important;
             }
+            
 
             .tarjeta-pelicula p {
                 font-size: 1.15rem !important;
@@ -942,8 +958,13 @@ body {
         font-size: .8rem !important;
     }
 
+    /* LÍNEA 413: Modificado para sacar las flechas afuera */
     .carousel-mapas {
-        max-width: 620px;
+        max-width: 100% !important;
+        width: 100%;
+        padding-inline: 45px;
+        box-sizing: border-box;
+        position: relative;
     }
 
     .contenedor-mapas.carousel-track .tarjeta-mapa {
@@ -1263,8 +1284,12 @@ body {
         font-size: .82rem !important;
     }
 
+    /* LÍNEA 557: Modificado para sacar las flechas afuera en celulares */
     .carousel-mapas {
-        max-width: 440px;
+        max-width: 100% !important;
+        width: 100%;
+        padding-inline: 35px;
+        box-sizing: border-box;
     }
 
     .contenedor-mapas.carousel-track {
@@ -1380,7 +1405,6 @@ body {
         border-bottom: 1px solid rgba(232, 216, 195, 0.15);
         box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
         z-index: 99;
-
         opacity: 0;
         visibility: hidden;
         transform: translateY(-15px);
@@ -1465,8 +1489,8 @@ body {
 }
 
 /* ==========================================
-   14 - ESTILOS GLOBALES DE LA X (MENÚ HAMBURGUESA)
-   ========================================== */
+14 - ESTILOS GLOBALES DE LA X (MENÚ HAMBURGUESA)
+========================================== */
 .menu-toggle {
     position: relative;
     display: none;
