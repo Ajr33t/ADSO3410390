@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>01-Events</title>
+    <title>02-Math</title>
     <link rel="stylesheet" href="../../src/css/master.css">
     <style>
         body.mainmenu.javascript {
@@ -21,7 +21,73 @@
                     border-radius: 14px;
                     corner-shape: squircle;
                     width: 400px;
+
+                    div#coin {
+                        height: 256px;
+                        margin: 0 auto;
+                        width: 256px;
+
+                        &.heads {
+                            background: url(imgs/coins.png) no-repeat 0 0;
+                        }
+
+                        &.tails {
+                            background: url(imgs/coins.png) no-repeat -256px 0;
+                        }
+                    }
+
+                    button.btnPlay {
+                        background-color: #f7df1e;
+                        color: #333;
+                        font-size: 1rem;
+                        border: none;
+                        border-radius: 10px;
+                        corner-shape: squircle;
+                        display: block;
+                        padding: 0.8rem;
+                        margin: 2rem auto;
+                        opacity: .6;
+                        transition: 120px;
+                        width: 120px;
+
+                        &:hover {
+                            cursor: pointer;
+                            opacity: 1;
+                            transform: scale(1.1);
+                        }
+                    }
+
+                    div.btnCounter {
+                        background: #f7df1e;
+                        border-radius: 50%;
+                        color: #333;
+                        font-size: 5rem;
+                        height: 240px;
+                        display: flex;
+                        justify-content: center;
+                        opacity: .6;
+                        align-items: center;
+                        margin: 2rem auto;
+                        width: 240px;
+                        transition: all 0.2s ease-in;
+
+                        &:hover {
+                            cursor: pointer;
+                            opacity: 1;
+                            transform: scale(1.1);
+                        }
+                    }
                 }
+            }
+        }
+
+        @keyframes animCoin {
+            0% {
+                transform: rotateY(0turn);
+            }
+
+            100% {
+                transform: rotateY(2turn);
             }
         }
     </style>
@@ -41,19 +107,42 @@
             <h3>Usado para cálculos avanzados.</h3>
         </header>
         <section>
-            <h2>Coin Toss:</h2>
-            <output></output>
-            <button class="btnCoin">Play</button>
+            <h2>Flip a Coin</h2>
+            <div id="coin"></div>
+            <button class="btnPlay">Play</button>
+
+
+            <h2>StopWatch (Count-Up)</h2>
+            <div class="btnCounter">click</div>
+
+            <!-- MEMORY GAME-->
+            <h2>MemoryGame</h2>
         </section>
     </main>
     <script>
         //ELEMENTS
-        const output = document.querySelector('output');
-        const btnCoin = document.querySelector('.btnCoin');
+        const coin = document.getElementById('coin');
+        const btnPlay = document.querySelector('.btnPlay');
+        const btnCounter = document.querySelector('.btnCounter');
 
-        btnCoin.addEventListener('click', () => {
-            output.style.fontSize='1rem';
-            output.textContent = Math.round(Math.random());
+        //EVENTS
+        btnPlay.addEventListener('click', function () {
+            coin.style.animation = 'none';
+            void coin.offsetHeight;
+            const rs = Math.round(Math.random());
+            coin.className = rs === 1 ? 'heads' : 'tails';
+            coin.style.animation = 'animCoin 0.8s ease-in 1';
+        });
+
+        btnCounter.addEventListener('click', function () {
+            const element = this;
+            const rnd = Math.ceil(Math.random() * 60);
+            let count = 1;
+
+            const interval = setInterval(function () {
+                if (count == rnd) clearInterval(interval);
+                element.textContent = ++count;
+            }, 50);
         });
     </script>
 
